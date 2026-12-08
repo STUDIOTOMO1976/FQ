@@ -1714,7 +1714,7 @@ $('openMaster').addEventListener('click',startMaster);
 $('certName').addEventListener('input',()=>{$('certError').textContent=''});
 $('soundToggle').addEventListener('click',()=>{state.sound=!state.sound;$('soundToggle').textContent=state.sound?'音 ON':'音 OFF';$('soundToggle').setAttribute('aria-pressed',String(state.sound));if(state.sound)sound('ok')});
 document.addEventListener('keydown',e=>{if($('quizScreen').classList.contains('hidden')||e.target.closest('input,textarea')||!$('helpOverlay').classList.contains('hidden')||!$('fqPadSettings').classList.contains('hidden')||!$('fqQuitConfirm').classList.contains('hidden'))return;if(!state.answered&&/^[1-4]$/.test(e.key)){e.preventDefault();answer(Number(e.key)-1)}else if(state.answered&&e.key==='Enter'){e.preventDefault();nextQuestion()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.timer!==null)stopTimer();else if(!document.hidden&&!$('quizScreen').classList.contains('hidden')&&state.timer===null&&state.index<state.questions.length&&!state.answered)runTimer()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.timer!==null)stopTimer();else if(!document.hidden&&!$('quizScreen').classList.contains('hidden')&&state.timer===null&&state.index<state.questions.length&&!(state.answered&&state.index>=state.questions.length-1)&&$('fqQuitConfirm').classList.contains('hidden')&&$('fqPadSettings').classList.contains('hidden'))runTimer()});
 window.addEventListener('pagehide',()=>{stopTimer();if(certPrintObjectURL){URL.revokeObjectURL(certPrintObjectURL);certPrintObjectURL=null;}});
 
 // Lightweight version validation: a HEAD request is much cheaper than fetching the whole game again.
